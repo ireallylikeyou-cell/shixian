@@ -1,0 +1,30 @@
+def generate_codes(plane_start, plane_end, sequence_start, sequence_end):
+    plane_start = int(plane_start)
+    plane_end = int(plane_end)
+    sequence_start = int(sequence_start)
+    sequence_end = int(sequence_end)
+
+    codes = []
+
+    # 生成编号，先输出所有平面的某个序号，然后再输出下一个序号
+    for sequence in range(sequence_start, sequence_end + 1):
+        for plane in range(plane_start, plane_end + 1):
+            code = f"{plane:02}{sequence:02}"
+            codes.append(code)
+
+    return codes
+
+def main():
+    plane_range = input("请输入平面范围 (例如 01-02): ")
+    sequence_range = input("请输入每个平面的序号范围 (例如 01-16): ")
+
+    plane_start, plane_end = plane_range.split('-')
+    sequence_start, sequence_end = sequence_range.split('-')
+
+    codes = generate_codes(plane_start, plane_end, sequence_start, sequence_end)
+
+    for code in codes:
+        print(code)
+
+if __name__ == "__main__":
+    main()
